@@ -1,0 +1,7 @@
+node_modules
+.eslintcache
+.cache
+*.tsbuildinfo
+dist
+build
+.DS_Store

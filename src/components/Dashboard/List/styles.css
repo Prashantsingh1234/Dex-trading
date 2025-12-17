@@ -1,0 +1,152 @@
+.list-row {
+  width: 90%;
+  padding: 1rem 2rem;
+  margin-bottom: 0.5rem !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 0.8rem;
+  /* Glassmorphism effect - packed under glass with slight blue tint */
+  background-color: rgba(58, 128, 233, 0.15) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(58, 128, 233, 0.3) !important;
+  box-shadow: 0 4px 16px 0 rgba(58, 128, 233, 0.12) !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glass reflection effect - follows cursor */
+.list-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.1),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.1s ease;
+  opacity: 0;
+}
+
+.list-row:hover::before {
+  opacity: 1;
+}
+
+.list-row:hover {
+  background-color: rgba(58, 128, 233, 0.25) !important;
+  backdrop-filter: blur(25px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(200%) !important;
+  border: 1px solid rgba(61, 201, 111, 0.3) !important;
+  box-shadow: 0 8px 24px 0 rgba(61, 201, 111, 0.15) !important;
+  transform: translateX(4px);
+}
+
+/* Light theme glassmorphism with blue tint */
+[data-theme="light"] .list-row {
+  background-color: rgba(58, 128, 233, 0.12) !important;
+  border: 1px solid rgba(58, 128, 233, 0.25) !important;
+  box-shadow: 0 4px 16px 0 rgba(58, 128, 233, 0.08) !important;
+}
+
+[data-theme="light"] .list-row:hover {
+  background-color: rgba(58, 128, 233, 0.2) !important;
+  border: 1px solid rgba(61, 201, 111, 0.3) !important;
+  box-shadow: 0 8px 24px 0 rgba(61, 201, 111, 0.12) !important;
+}
+
+.list-row td {
+  width: 20%;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+
+.td-img {
+  width: 3rem !important;
+  margin-right: 1rem;
+}
+
+.td-info {
+  width: 10rem !important;
+}
+
+.td-current-price {
+  width: 6rem !important;
+  text-align: right !important;
+}
+
+.td-totalVolume,
+.td-marketCap {
+  text-align: right !important;
+}
+
+.mobile {
+  display: none;
+}
+
+@media only screen and (max-width: 900px) {
+  .td-chip-icon {
+    display: none;
+  }
+
+  .list-row td {
+    font-size: 0.7rem;
+  }
+
+  .td-totalVolume {
+    display: none;
+  }
+
+  .td-current-price {
+    text-align: center !important;
+  }
+
+  .list-row {
+    width: 100%;
+    padding: 1.5rem 0rem;
+  }
+
+  .coin-image-td {
+    height: 2rem;
+    width: 2rem;
+  }
+
+  .td-info {
+    width: 6rem !important;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .td-marketCap,
+  .td-chip-icon {
+    display: none !important;
+  }
+  .mobile {
+    display: block !important;
+    text-align: left !important;
+  }
+  .list-row td,
+  .td-p {
+    font-size: 0.6rem !important;
+  }
+
+  .td-info {
+    width: 4rem !important;
+  }
+
+  .coin-image-td {
+    height: 2rem !important;
+    width: 2rem !important;
+  }
+}
